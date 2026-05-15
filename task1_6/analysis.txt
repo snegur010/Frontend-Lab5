@@ -1,0 +1,67 @@
+Анализ выполнения запросов к reqres.in API:
+
+1. GET запрос к /api/users:
+   URL: https://reqres.in/api/users
+   Метод: GET
+   
+   Полученные заголовки ответа:
+   - Content-Type: application/json
+   - Server: cloudflare
+   - Access-Control-Allow-Origin: *
+   - Access-Control-Allow-Methods: GET, POST, PUT, DELETE, PATCH, OPTIONS
+   - Access-Control-Allow-Headers: Content-Type, Authorization
+   - Cache-Control: max-age=14400
+
+   Анализ:
+   - API возвращает список пользователей в формате JSON
+   - Поддерживает CORS (разрешает запросы с любого домена)
+   - Использует кэширование для оптимизации
+   - Не требует авторизации для получения данных
+
+2. POST запрос к /api/register:
+   URL: https://reqres.in/api/register
+   Метод: POST
+   Content-Type: application/x-www-form-urlencoded
+   
+   Тело запроса:
+   - email: eve.holt@reqres.in
+   - password: pistol
+
+   Полученные заголовки ответа:
+   - Content-Type: application/json
+   - Server: cloudflare
+   - Access-Control-Allow-Origin: *
+   - Access-Control-Allow-Methods: GET, POST, PUT, DELETE, PATCH, OPTIONS
+   - Access-Control-Allow-Headers: Content-Type, Authorization
+
+   Успешный ответ:
+   {
+       "id": 4,
+       "token": "QpwL5tke4Pnpja7X4"
+   }
+
+   Анализ:
+   - API успешно обрабатывает POST запросы
+   - Возвращает уникальный ID и токен авторизации
+   - Поддерживает CORS
+   - Использует стандартный формат x-www-form-urlencoded
+
+Сравнительный анализ:
+1. Безопасность:
+   - GET запрос не требует авторизации
+   - POST запрос требует валидные учетные данные
+   - Используется HTTPS для защиты данных
+
+2. Форматы данных:
+   - GET запрос возвращает JSON с данными пользователей
+   - POST запрос принимает x-www-form-urlencoded
+   - Оба запроса возвращают JSON в ответе
+
+3. CORS:
+   - Оба эндпоинта поддерживают CORS
+   - Разрешают запросы с любого домена
+   - Имеют одинаковые настройки CORS заголовков
+
+4. Кэширование:
+   - GET запрос использует кэширование
+   - POST запрос не кэшируется

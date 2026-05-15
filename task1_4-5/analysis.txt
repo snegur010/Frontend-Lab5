@@ -1,0 +1,79 @@
+Результаты анализа заголовков в Postman:
+
+1. Запрос к vk.com:
+   URL: https://vk.com
+   Метод: GET
+   
+   Полученные заголовки ответа:
+   - Server: kittenx
+   - Content-Type: text/html; charset=utf-8
+   - X-Frame-Options: sameorigin
+   - X-XSS-Protection: 1; report=/xss_reports
+   - Strict-Transport-Security: max-age=15768000
+   - Cache-control: no-store
+   - Content-Security-Policy: комплексная политика безопасности
+   - Set-Cookie: несколько куки для сессии
+   - Access-Control-Expose-Headers: X-Frontend
+   - X-Frontend: front920404
+   - Server-Timing: метрики производительности
+
+   Анализ:
+   - Отсутствует заголовок Access-Control-Allow-Origin, что подтверждает CORS ограничения
+   - Наличие Strict-Transport-Security указывает на принудительное использование HTTPS
+   - X-Frame-Options: sameorigin защищает от clickjacking атак
+   - X-XSS-Protection обеспечивает защиту от XSS атак
+   - Content-Security-Policy содержит детальную политику безопасности
+   - Cache-control: no-store предотвращает кэширование
+   - Наличие Server-Timing показывает метрики производительности сервера
+
+2. Запрос к geoiplookup.io:
+   URL: https://json.geoiplookup.io/
+   Метод: GET
+   
+   Полученные заголовки ответа:
+   - Content-Type: application/json
+   - Access-Control-Allow-Origin: *
+   - Access-Control-Allow-Methods: GET, POST
+   - Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With
+   - Server: cloudflare
+   - Cf-Ray: идентификатор запроса Cloudflare
+   - Cf-Cache-Status: DYNAMIC
+   - Report-To: настройки отчетности
+   - Nel: настройки сетевой отчетности
+   - alt-svc: поддержка HTTP/3
+
+   Анализ:
+   - Access-Control-Allow-Origin: * разрешает запросы с любого домена
+   - Access-Control-Allow-Methods указывает разрешенные HTTP методы
+   - Access-Control-Allow-Headers разрешает дополнительные заголовки
+   - Content-Type: application/json подтверждает, что это JSON API
+   - Использование Cloudflare для защиты и кэширования
+   - Поддержка современных протоколов (HTTP/3)
+
+Сравнительный анализ:
+1. Безопасность:
+   - vk.com имеет комплексную защиту (HSTS, XSS, CSP, clickjacking)
+   - geoiplookup.io использует Cloudflare для защиты и имеет базовые CORS настройки
+
+2. CORS:
+   - vk.com блокирует кросс-доменные запросы (отсутствует Access-Control-Allow-Origin)
+   - geoiplookup.io явно разрешает их (Access-Control-Allow-Origin: *)
+
+3. Тип контента:
+   - vk.com возвращает HTML с кодировкой UTF-8
+   - geoiplookup.io возвращает JSON
+
+4. Кэширование:
+   - vk.com явно запрещает кэширование (Cache-control: no-store)
+   - geoiplookup.io использует динамическое кэширование через Cloudflare
+
+5. Инфраструктура:
+   - vk.com использует собственный сервер (kittenx)
+   - geoiplookup.io использует Cloudflare как CDN и защиту
+
+Эти различия в заголовках полностью объясняют поведение API в браузере и Node.js:
+- vk.com не работает в браузере из-за отсутствия CORS заголовков
+- geoiplookup.io работает везде благодаря явному разрешению кросс-доменных запросов
+- Оба сервиса используют современные технологии защиты, но с разными подходами:
+  * vk.com фокусируется на комплексной защите
+  * geoiplookup.io использует CDN и базовые CORS настройки

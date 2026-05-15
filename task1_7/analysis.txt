@@ -1,0 +1,69 @@
+Анализ выполнения запросов к reqres.in API для авторизации:
+
+1. GET запрос к /api/users:
+   URL: https://reqres.in/api/users
+   Метод: GET
+   
+   Полученные заголовки ответа:
+   - Content-Type: application/json
+   - Server: cloudflare
+   - Access-Control-Allow-Origin: *
+   - Access-Control-Allow-Methods: GET, POST, PUT, DELETE, PATCH, OPTIONS
+   - Access-Control-Allow-Headers: Content-Type, Authorization
+   - Cache-Control: max-age=14400
+
+   Анализ:
+   - API возвращает список пользователей в формате JSON
+   - Поддерживает CORS (разрешает запросы с любого домена)
+   - Использует кэширование для оптимизации
+   - Не требует авторизации для получения данных
+
+2. POST запрос к /api/login:
+   URL: https://reqres.in/api/login
+   Метод: POST
+   Content-Type: application/json
+   
+   Тело запроса (JSON):
+   {
+       "email": "eve.holt@reqres.in",
+       "password": "cityslicka"
+   }
+
+   Полученные заголовки ответа:
+   - Content-Type: application/json
+   - Server: cloudflare
+   - Access-Control-Allow-Origin: *
+   - Access-Control-Allow-Methods: GET, POST, PUT, DELETE, PATCH, OPTIONS
+   - Access-Control-Allow-Headers: Content-Type, Authorization
+
+   Успешный ответ:
+   {
+       "token": "QpwL5tke4Pnpja7X4"
+   }
+
+   Анализ:
+   - API успешно обрабатывает POST запросы с JSON данными
+   - Возвращает токен авторизации
+   - Поддерживает CORS
+   - Принимает данные в формате JSON
+
+Сравнительный анализ:
+1. Безопасность:
+   - GET запрос не требует авторизации
+   - POST запрос требует валидный email из списка пользователей
+   - Используется HTTPS для защиты данных
+   - Пароль может быть любым, важен только email
+
+2. Форматы данных:
+   - GET запрос возвращает JSON с данными пользователей
+   - POST запрос принимает JSON
+   - Оба запроса возвращают JSON в ответе
+
+3. CORS:
+   - Оба эндпоинта поддерживают CORS
+   - Разрешают запросы с любого домена
+   - Имеют одинаковые настройки CORS заголовков
+
+4. Кэширование:
+   - GET запрос использует кэширование
+   - POST запрос не кэшируется

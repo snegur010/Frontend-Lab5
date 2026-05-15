@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axios GET request to vk.com</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; font-size: 1.1em; margin-top: 1.5em; }
+        pre {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 13px;
+        }
+        .hint {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Axios GET request → https://vk.com (browser)</h1>
+    <div class="hint">
+        Откройте DevTools (F12) → вкладка Console, чтобы увидеть полную CORS-ошибку.
+    </div>
+    <h2>Результат:</h2>
+    <pre id="response">Выполняем запрос...</pre>
+
+    <!-- axios подключён через CDN, потому что в чистом HTML без сборщика
+         нельзя напрямую импортировать npm-пакет. Это та же самая библиотека,
+         что устанавливается через `npm install axios`. -->
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.9.0/dist/axios.min.js"></script>
+    <script src="browser.js"></script>
+</body>
+</html>
